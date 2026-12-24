@@ -28,7 +28,7 @@ export default function Layout() {
       <AdminBar />
       {flowers.map(([src, top, side, w, rot], i) => {
         const [k, v] = side.split(':')
-        return <img key={i} className="flower" src={src} alt="" aria-hidden="true" style={{ top, [k]: v, width: w, transform: `rotate(${rot}deg)` }} />
+        return <img key={i} className={'flower ' + (k === 'left' ? 'l' : 'r')} src={src} alt="" aria-hidden="true" style={{ top, [k]: v, '--w': `${w}px`, '--rot': `${rot}deg` }} />
       })}
       <div className="content">
         <header className="header">
