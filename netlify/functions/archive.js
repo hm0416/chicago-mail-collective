@@ -21,6 +21,25 @@ async function signedLink(id) {
   }
 }
 
+// Issue numbers that have a PDF uploaded (files are named issue-<n>.pdf).
+async function uploadedIssueIds() {
+  const key = process.env.SUPABASE_SERVICE_KEY
+  if (!key) return []
+  try {
+    const r = await fetch(`${SUPABASE_URL}/storage/v1/object/list/issues`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prefix: '', limit: 1000 }),
+    })
+    if (!r.ok) return []
+    const files = await r.json()
+    return files.map((f) => /^issue-(\d+)\.pdf$/.exec(f.name)?.[1]).filter(Boolean).map(Number)
+  } catch (err) {
+    console.error('listing PDFs failed', SUPABASE_URL, err.cause || err)
+    return []
+  }
+}
+
 // Valid Supabase login token means an invited admin (sign-ups are disabled).
 async function isAdmin(token) {
   const key = process.env.SUPABASE_SERVICE_KEY
@@ -45,6 +64,9 @@ export default async (req) => {
   if (!(await isAdmin(token)) && (!secret || norm(code) !== secret)) {
     return Response.json({ error: 'invalid' }, { status: 401 })
   }
-  const [a, b] = await Promise.all([signedLink(1), signedLink(2)])
-  return Response.json({ pdfs: { 1: a || process.env.ISSUE_1_PDF || '', 2: b || process.env.ISSUE_2_PDF || '' } })
+  // Every uploaded PDF gets a short-lived link; ISSUE_<n>_PDF settings are the fallback for issues 1 and 2.
+  const ids = [...new Set([1, 2, ...(await uploadedIssueIds())])]
+  const links = await Promise.all(ids.map(signedLink))
+  const pdfs = Object.fromEntries(ids.map((id, n) => [id, links[n] || process.env[`ISSUE_${id}_PDF`] || '']))
+  return Response.json({ pdfs })
 }

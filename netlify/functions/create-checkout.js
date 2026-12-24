@@ -27,7 +27,7 @@ export default async (req) => {
       }],
       metadata: { name: `${b.first} ${b.last}`, address: b.address || '' },
       subscription_data: { metadata: { name: `${b.first} ${b.last}`, address: b.address || '' } },
-      success_url: `${origin}/subscribe/success`,
+      success_url: `${origin}/subscribe/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/subscribe`,
     })
     return Response.json({ url: session.url })

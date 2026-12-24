@@ -9,7 +9,7 @@ export default function Community() {
   return (
     <section className="page">
       <T as="h2" k="community.title">The Community &amp; Artists</T>
-      <div className="grid">
+      <div className="grid two">
         <div className="card wide">
           <T as="h3" k="community.artists.title">Past Artists</T>
           <div className="artists">{artists.map(([n, d], i) => <div key={i}><T as="strong" k={`artist.${i}.name`}>{n}</T><br /><T k={`artist.${i}.bio`}>{d}</T></div>)}</div>
