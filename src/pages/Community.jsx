@@ -18,7 +18,7 @@ export default function Community() {
         <div className="card dark">
           <T as="h3" k="community.submit.title">Submit</T>
           <T as="p" k="community.submit.body">For now, submissions happen through Instagram, with our core artists only, and aren’t open on this website yet. Stay tuned for submission opportunities!</T>
-          <a href={INSTAGRAM_URL}>Find us on Instagram: {INSTAGRAM} →</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Find us on Instagram: {INSTAGRAM} →</a>
         </div>
       </div>
       <T as="h3" k="community.gallery.title" className="gallery-title">From the mailbox</T>
