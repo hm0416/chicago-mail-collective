@@ -1,5 +1,9 @@
 [build]
   command = "npm run build"
   publish = "dist"
+[build.environment]
+  # The Supabase project address is public (the browser uses it on every visit), so the
+  # secrets scanner shouldn't fail the build over it. Real secrets are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,VITE_SUPABASE_URL"
 [functions]
   directory = "netlify/functions"
