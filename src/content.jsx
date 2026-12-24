@@ -3,22 +3,32 @@ import { Link } from 'react-router-dom'
 import { supabase, arrivedViaInvite } from './supabase.js'
 
 const Ctx = createContext(null)
+const CACHE_KEY = 'cmc-content'
 export const useContent = () => useContext(Ctx)
 
 export function ContentProvider({ children }) {
-  const [content, setContent] = useState({})
-  const [ready, setReady] = useState(false)
+  // Last-seen text is kept in the browser so return visits show it instantly.
+  const [content, setContent] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY)) || {} } catch { return {} }
+  })
+  const [ready, setReady] = useState(() => !!localStorage.getItem(CACHE_KEY))
   const [session, setSession] = useState(null)
   const [editMode, setEditMode] = useState(false)
   const [history, setHistory] = useState([])
 
   useEffect(() => {
     let alive = true
+    // First visit: hide text briefly to avoid a flash of old wording, but never for long.
+    const fallback = setTimeout(() => setReady(true), 800)
     supabase.from('content').select('key,value').then(({ data }) => {
       if (!alive) return
-      if (data) setContent(Object.fromEntries(data.map((r) => [r.key, r.value])))
+      if (data) {
+        const next = Object.fromEntries(data.map((r) => [r.key, r.value]))
+        setContent(next)
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(next)) } catch {}
+      }
       setReady(true)
-    })
+    }, () => alive && setReady(true))
     const ch = supabase.channel('content')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'content' }, ({ new: row }) => {
         if (row?.key) setContent((c) => ({ ...c, [row.key]: row.value }))
@@ -26,7 +36,7 @@ export function ContentProvider({ children }) {
       .subscribe()
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => { setSession(s); if (!s) setEditMode(false) })
-    return () => { alive = false; supabase.removeChannel(ch); sub.subscription.unsubscribe() }
+    return () => { alive = false; clearTimeout(fallback); supabase.removeChannel(ch); sub.subscription.unsubscribe() }
   }, [])
 
   async function write(key, value) {
