@@ -9,3 +9,8 @@ alter publication supabase_realtime add table public.content;
 insert into storage.buckets (id, name, public) values ('issues', 'issues', false) on conflict do nothing;
 create policy "admins manage issue pdfs" on storage.objects for all to authenticated
   using (bucket_id = 'issues') with check (bucket_id = 'issues');
+
+-- Public bucket for issue cover images (added from the Past Issues page in edit mode).
+insert into storage.buckets (id, name, public) values ('covers', 'covers', true) on conflict do nothing;
+create policy "admins manage covers" on storage.objects for all to authenticated
+  using (bucket_id = 'covers') with check (bucket_id = 'covers');

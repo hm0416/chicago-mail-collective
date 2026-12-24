@@ -14,9 +14,11 @@ export const issues = [
     { title: 'Before she was my Dadi, who was she?', author: 'Anahita Dasgupta', excerpt: 'Around 2022, I found out that my Dadi (my paternal grandmom) had 9 other siblings. I knew she had brothers and sisters but 10?' },
     { title: 'Decay', author: 'Trinity Brandt', excerpt: 'My weeks of eat-pray-love in Central America were necessary after a year of pronouncing people dead for a job.' },
     { title: 'Homebound', author: 'Matteo Marrocco', excerpt: 'Over the holidays, I went back to my hometown to spend time with my family.' },
+    { title: 'Design', author: 'Douglas Tsui', excerpt: 'Design for Issue 1.' },
   ] },
   { id: 2, name: 'Issue 2', date: 'October 2026', cover: train, stories: [
     { title: 'Casa Madero', author: 'Trinity Brandt', excerpt: 'Once upon a time, a young woman grew tired in her own thoughts. It was the end of a hot and grey summer.' },
     { title: 'The People You Meet When You Go Out On Weekdays: The MILF', author: 'Tristan Wong', excerpt: 'A not so well-known superpower of being An Unemployed is that you can viscerally feel the money bleeding out of your bank account at all times.' },
+    { title: 'Sticker', author: 'Douglas Tsui', excerpt: 'The sticker that came with Issue 2.' },
   ] },
 ]

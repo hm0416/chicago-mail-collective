@@ -4,7 +4,9 @@ body{margin:0;background:var(--yellow);color:var(--ink);font-family:'Courier Pri
 h1,h2,h3,h4{font-family:'Caveat Brush',cursive;font-weight:400;margin:0}
 a{color:var(--pink)}a:hover{color:#7A0E37}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-input{font:inherit;color:var(--ink);padding:12px;border:2px solid var(--ink);background:#fff;font-size:17px;min-width:0;width:100%}
+input,select{font:inherit;color:var(--ink);padding:12px;border:2px solid var(--ink);background:#fff;font-size:17px;min-width:0;width:100%}
+select{appearance:none;-webkit-appearance:none;border-radius:0;line-height:1.6;cursor:pointer;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231E2418' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 14px center}
+select:invalid{color:#6b6b6b}
 fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-weight:700;padding:0 0 10px}
 
 .site{position:relative;overflow:hidden;min-height:100vh}
@@ -41,7 +43,9 @@ nav{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
 .card{background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:32px}
 .card h3{font-size:40px;margin-bottom:10px}.card p{margin:0}
-.card.wide{grid-column:1/-1}.card.wide h3{margin-bottom:16px}
+.card.wide{grid-column:1/-1}
+/* Pages with a full-width card: fixed two columns so no empty third column appears beside the smaller cards. */
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide h3{margin-bottom:16px}
 .card.dark{background:var(--ink);color:var(--cream)}.card.dark h3{color:var(--yellow)}.card.dark p{margin-bottom:12px}.card.dark a{color:var(--yellow);font-weight:700}
 .card.cream{background:var(--paper)}.card h4{font-size:34px}
 .artists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
@@ -65,9 +69,11 @@ figcaption{margin-top:10px;font-size:14px}.small{font-size:14px}
 .code-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:36px}.code-row input{width:auto;min-width:200px}
 .banner{background:var(--ink);color:var(--cream);padding:14px 20px;border-radius:6px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:36px}
 .banner .btn{padding:10px 20px;font-size:17px;min-height:44px}
-.issue{display:flex;flex-direction:column;gap:12px;padding:24px}.issue h3{margin:0}
+.issue{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px}.issue h3{margin:0}
 .issue img{width:100%;height:170px;object-fit:cover;border:2px solid var(--ink);background:#fff}
-.stories{white-space:pre-line;font-size:15px}
+.stories{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.stories li{display:flex;flex-direction:column;line-height:1.4}
+.story-title{font-weight:700}.story-author{font-size:14px}
 .lock{display:flex;align-items:center;gap:10px;font-weight:700}
 .back{display:inline-block;font-weight:700;padding:8px 0}
 .reader-top{display:flex;flex-wrap:wrap;gap:32px;margin:12px 0;align-items:flex-start}
@@ -81,8 +87,52 @@ figcaption{margin-top:10px;font-size:14px}.small{font-size:14px}
 .contact-email{display:block;font-family:'Caveat Brush',cursive;font-size:clamp(22px,3.2vw,48px);line-height:1.05;color:var(--ink);text-decoration:none;word-break:break-word}
 .contact-email + p{margin-top:28px;font-size:16px}
 
+nav .short{display:none}
+.btn.outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.outline:hover{color:var(--ink);background:rgba(255,255,255,.35)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.cta-row.left{justify-content:flex-start}
+.faq-link{margin:32px 0 0;font-weight:700}
+.no-cover{display:flex;align-items:center;justify-content:center;height:170px;border:2px dashed var(--ink);background:var(--paper);font-weight:700}
+.reader-cover.no-cover{height:240px;box-shadow:none}
+.issue-desc{font-size:15px;margin:0}
+.issue.draft{border-style:dashed}
+.draft-badge{align-self:flex-start;background:var(--pink);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.issue-admin{display:flex;flex-direction:column;gap:10px}
+.issue-admin-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn.small-btn{padding:8px 14px;font-size:14px;min-height:36px;background:var(--ink);color:var(--cream)}
+.btn.small-btn.pink-btn{background:var(--pink);color:#fff}
+.issue-delete{align-self:flex-end;margin-top:auto;padding:3px 10px;border:1px solid #B00020;border-radius:999px;background:transparent;color:#B00020;font:inherit;font-size:12px;font-weight:700;cursor:pointer;opacity:.6}
+.issue-delete:hover,.issue-delete:focus-visible{opacity:1}
+.add-issue{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:320px;border-style:dashed;cursor:pointer;font:inherit;font-weight:700;font-size:20px;color:var(--ink)}
+.add-issue:hover{background:var(--paper)}
+.add-plus{font-family:'Caveat Brush',cursive;font-size:96px;line-height:.8;color:var(--pink)}
+.tier-note{margin:0;font-weight:700}
+.faq{background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:28px 32px}.faq details{padding:16px 0}.faq details+details{border-top:2px solid var(--ink)}.faq details:first-child{padding-top:0}.faq details:last-child{padding-bottom:0}
+.faq summary{cursor:pointer;font-weight:700}.faq details p{margin:10px 0 0}
+.ship-note{margin:18px 0 0;font-weight:700;font-size:15px}
+.home-inside{padding-top:0}
+.home-prints{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:center;margin-bottom:56px}
+.home-print{flex:0 1 280px;display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none}
+.home-print img{aspect-ratio:4/3;object-fit:cover}
+.home-print:hover{color:var(--ink)}
+.home-quote{margin:0 auto 48px;max-width:760px;font-size:19px}
+.home-quote p{margin-bottom:14px!important}.home-quote footer{margin-bottom:10px;font-size:15px}
+.home-how{margin-bottom:40px}.home-how h3{font-size:34px}
+.home-end{text-align:center}
+.lede-small{margin:-12px 0 20px;max-width:640px}
+.footer-links{margin-top:20px!important;font-weight:700}
+.signup{max-width:560px;margin:32px auto 0;display:flex;flex-direction:column;gap:10px;text-align:left}
+.signup label{font-weight:700}
+.signup-row{display:flex;flex-wrap:wrap;gap:10px}.signup-row input{flex:1 1 220px;width:auto}
+.signup-done{margin-top:32px!important;font-weight:700}
+.code-reveal{font-family:'Caveat Brush',cursive;font-size:56px;line-height:1;color:var(--yellow);margin:8px 0 12px!important;letter-spacing:.06em}
+.card.dark .btn.yellow{color:var(--ink);margin-top:16px}
+
+@media (max-width:760px){.grid.two{grid-template-columns:1fr}}
+
 @media (max-width:640px){
-  .header{padding:16px 20px}nav{gap:12px}
+  nav .long{display:none}nav .short{display:inline}nav .tab-home{display:none}
+  .header{padding:16px 20px}nav{gap:8px 10px}.tab{font-size:14px}
   .hero,.page{padding:36px 20px}.footer{padding:40px 20px 36px}
   .hero h1{font-size:clamp(48px,15vw,72px)}.page h2{font-size:44px}.card h3,.gallery-title{font-size:30px}
   .flower{width:56px!important;opacity:.85}
@@ -95,7 +145,12 @@ figcaption{margin-top:10px;font-size:14px}.small{font-size:14px}
 .tier.on{background:var(--ink);color:var(--cream)}
 .tier input{width:auto;min-width:0;padding:0;accent-color:var(--pink)}
 
-.editable{outline:2px dashed var(--pink);outline-offset:3px;cursor:text;min-width:1em}
+.editable{outline:1.5px dashed rgba(194,24,91,.7);outline-offset:2px;cursor:text;min-width:1em}
+/* Edit mode: room between editable pieces so their outlines don't touch. */
+.editing .issue{gap:22px}
+.editing .stories{gap:22px}
+.editing .stories li{gap:12px}
+.editing .card p+p,.editing .card h3+p{margin-top:10px}
 .editable:focus{outline-style:solid;background:rgba(255,210,63,.25)}
 .admin-bar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 20px;background:var(--ink);color:var(--cream)}
 .admin-bar.on{background:var(--pink)}
@@ -103,5 +158,6 @@ figcaption{margin-top:10px;font-size:14px}.small{font-size:14px}
 .admin-banner{display:flex;gap:8px;align-items:center;flex:1 1 260px}
 .admin-banner input{flex:1;padding:6px 8px}
 .admin-link{font-size:13px;opacity:.6}
-.pdf-upload{display:flex;flex-direction:column;gap:6px;font-size:14px;margin:10px 0;padding:8px;border:2px dashed var(--pink)}
+.pdf-upload{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;padding:10px 12px;border:1px solid rgba(30,36,24,.35);border-radius:6px;background:var(--paper)}
+.pdf-upload input{font-size:14px;padding:6px;border-width:1px}
 .card.cream p{font-style:italic}
