@@ -52,7 +52,7 @@ export default function Layout() {
             <span aria-hidden="true"> · </span>
             <a href={PORTAL_URL} target="_blank" rel="noopener noreferrer">Manage or cancel your subscription</a>
           </p>
-          <T as="p" k="footer.thanks">Thank you for your support! Made in Chicago, mailed across the US.</T>
+          <T as="p" k="footer.thanks">Thank you for your support! Made in Chicago, mailed around the world.</T>
           <AdminLink />
         </footer>
       </div>

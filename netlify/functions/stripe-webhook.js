@@ -40,7 +40,9 @@ export default async (req) => {
       `Paid: $${(s.amount_total / 100).toFixed(2)} (recurring every 2 months)`,
       `Stripe payment: ${s.id}`,
     ].join('\n')
-    const r = await sendEmail({ to: [to], subject: `New paid subscriber: ${name}`, text })
+    // Flag international subscribers in the subject, since their postage and customs form differ.
+    const abroad = s.metadata?.country && s.metadata.country !== 'US'
+    const r = await sendEmail({ to: [to], subject: `New paid subscriber${abroad ? ' (international)' : ''}: ${name}`, text })
     if (!r.ok) return new Response('Email failed', { status: 500 }) // Stripe will retry
 
     // Welcome email to the subscriber. Never fail the webhook over it: a retry would re-send the editor's email.

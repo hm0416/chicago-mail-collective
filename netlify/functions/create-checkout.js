@@ -6,7 +6,9 @@ export default async (req) => {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
   let b
   try { b = await req.json() } catch { return Response.json({ error: 'bad request' }, { status: 400 }) }
-  if (!b.email || !b.first || !b.last || !b.a1 || !b.city || !b.st || !b.zip) {
+  // US addresses need a state and ZIP; elsewhere those are optional, since many countries have neither.
+  const us = !b.country || b.country === 'US'
+  if (!b.email || !b.first || !b.last || !b.a1 || !b.city || (us && (!b.st || !b.zip))) {
     return Response.json({ error: 'missing fields' }, { status: 400 })
   }
   const amount = Number(b.amount)
@@ -25,8 +27,8 @@ export default async (req) => {
           product_data: { name: 'Chicago Mail Collective: printed issue every other month' },
         },
       }],
-      metadata: { name: `${b.first} ${b.last}`, address: b.address || '' },
-      subscription_data: { metadata: { name: `${b.first} ${b.last}`, address: b.address || '' } },
+      metadata: { name: `${b.first} ${b.last}`, address: b.address || '', country: b.country || 'US' },
+      subscription_data: { metadata: { name: `${b.first} ${b.last}`, address: b.address || '', country: b.country || 'US' } },
       success_url: `${origin}/subscribe/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/subscribe`,
     })

@@ -14,7 +14,7 @@ export default function FAQ() {
         <details><summary><T k="faq.often.q">How often does it come?</T></summary>
           <T as="p" k="faq.often.a">Every other month, so about six issues a year.</T></details>
         <details><summary><T k="faq.where.q">Where do you ship?</T></summary>
-          <T as="p" k="faq.where.a">Anywhere in the United States. We don’t ship internationally yet.</T></details>
+          <T as="p" k="faq.where.a">Anywhere in the world! Pick your country on the subscribe form.</T></details>
         <details><summary><T k="faq.tiers.q">What’s the difference between $5, $10 and $15?</T></summary>
           <T as="p" k="faq.tiers.a">Nothing in what you get: every subscriber receives the same printed issue. The sliding scale lets you pay what fits your budget. Paying more helps keep the lower price available and supports the artists.</T></details>
         <details><summary><T k="faq.cancel.q">How do I cancel or change my card?</T></summary>
