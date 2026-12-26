@@ -4,7 +4,7 @@ import { useIssues } from '../issues.js'
 import ometepe from '../assets/ometepe.jpg'
 
 export default function Home() {
-  const issueNo = useText('banner.issue', '3')
+  const issueNo = useText('banner.issue', '3') // falls back to 3 if banner.issue doesnt get anything 
   const shipDate = useText('banner.date', 'January 2027')
   const issues = useIssues()
   // Quote the newest issue that has a story in it; show the two newest covers.

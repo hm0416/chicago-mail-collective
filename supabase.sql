@@ -14,3 +14,7 @@ create policy "admins manage issue pdfs" on storage.objects for all to authentic
 insert into storage.buckets (id, name, public) values ('covers', 'covers', true) on conflict do nothing;
 create policy "admins manage covers" on storage.objects for all to authenticated
   using (bucket_id = 'covers') with check (bucket_id = 'covers');
+
+-- Private bucket for weekly backups of the site text (netlify/functions/backup-content.js).
+-- No policies: only the server's service key can read or write it.
+insert into storage.buckets (id, name, public) values ('backups', 'backups', false) on conflict do nothing;
