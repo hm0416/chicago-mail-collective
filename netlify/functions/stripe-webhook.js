@@ -8,6 +8,27 @@ const PORTAL_URL = process.env.VITE_STRIPE_PORTAL_URL || 'https://billing.stripe
 // Subscriber replies go to every address listed here (comma-separated).
 const REPLY_TO = (process.env.REPLY_TO || 'hello@chicagomailcollective.com, trinitybrandt@gmail.com').split(',').map((s) => s.trim()).filter(Boolean)
 
+const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://jytninegbyjqglowlfai.supabase.co').trim().replace(/\/+$/, '')
+
+// The next issue, read from the same banner values admins edit on the site (Edit mode), so the
+// welcome email always matches the website. The defaults match the site's own (see Layout.jsx).
+// If Supabase can't be reached, fall back to the NEXT_ISSUE setting, then to no issue line at all.
+async function nextIssueLine() {
+  try {
+    const key = process.env.SUPABASE_SERVICE_KEY
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/content?select=key,value&key=in.(banner.issue,banner.date)`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(3000),
+    })
+    if (!r.ok) throw new Error(`Supabase ${r.status}`)
+    const saved = Object.fromEntries((await r.json()).map((row) => [row.key, (row.value || '').trim()]))
+    return `Issue ${saved['banner.issue'] || '3'}, shipping ${saved['banner.date'] || 'January 2027'}`
+  } catch (err) {
+    console.error('reading the banner failed; using NEXT_ISSUE', err.cause || err)
+    return (process.env.NEXT_ISSUE || '').trim()
+  }
+}
+
 function sendEmail(body) {
   return fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -50,7 +71,7 @@ export default async (req) => {
       const mail = welcomeEmail({
         first: name.split(' ')[0] || 'there',
         code: (process.env.SUBSCRIBER_CODE || '').trim(),
-        nextIssue: (process.env.NEXT_ISSUE || '').trim(), // e.g. "Issue 3, shipping January 2027"
+        nextIssue: await nextIssueLine(), // e.g. "Issue 3, shipping January 2027"
         site: (process.env.URL || '').replace(/\/+$/, ''),
         portalUrl: PORTAL_URL,
       })
